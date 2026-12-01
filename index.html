@@ -29,18 +29,17 @@
           <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-slate-900 text-sm sm:text-base truncate">Simulasi CAT SKB Statistisi</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">1.500 Soal</span>
-          </div>
-          <p class="text-xs text-slate-500 truncate">Ahli Pertama &amp; Uji Kompetensi Jabatan Fungsional</p>
+          <h1 class="font-bold text-slate-900 text-sm sm:text-base truncate">Simulasi CAT SKB Fungsional Statistisi Ahli Pertama</h1>
         </div>
       </div>
 
       <nav id="mainNav" class="flex items-center gap-1 sm:gap-2">
         <button data-nav="home" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-blue-50 text-blue-700">Beranda</button>
         <button data-nav="history" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100">Riwayat</button>
-        <button data-nav="bank" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100">Bank Soal</button>
+        <a href="https://saweria.co/012d3n456789" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors flex items-center gap-1.5">
+          <i data-lucide="heart" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Dukung</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -74,9 +73,9 @@
         </div>
       </div>
 
-      <!-- Setup Card + Materi Info -->
-      <div class="grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      <!-- Setup Card -->
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Pengaturan Sesi Simulasi CAT</h2>
             <p class="text-sm text-slate-500 mt-0.5">Standar 1 sesi berisi 30 soal pilihan ganda (5 opsi A–E) dengan pembahasan lengkap setelah selesai.</p>
@@ -131,16 +130,7 @@
           </button>
         </div>
 
-        <!-- 8 Domain Cards -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-lg font-bold text-slate-900">8 Domain Materi SKB &amp; Ukom Statistisi</h2>
-              <p class="text-sm text-slate-500">Klik domain mana saja untuk langsung berlatih 30 soal pada topik tersebut.</p>
-            </div>
-          </div>
-          <div id="domain-cards-grid" class="grid sm:grid-cols-2 gap-3"></div>
-        </div>
+
       </div>
     </section>
 
@@ -346,6 +336,16 @@
     </section>
   </main>
 
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <span>Aplikasi simulasi gratis dan tidak resmi (bukan dari BPS) untuk latihan SKB CPNS fungsional Statistisi Ahli Pertama.</span>
+      <a href="https://saweria.co/012d3n456789" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold transition-colors">
+        <i data-lucide="coffee" class="w-3.5 h-3.5 text-amber-600"></i>
+        <span>Dukung via Saweria</span>
+      </a>
+    </div>
+  </footer>
+
   <!-- In-page Confirmation Modal -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
@@ -464,38 +464,17 @@
     function initDropdownsAndDomains() {
       const catSel = document.getElementById("cfg-category");
       const bankCatSel = document.getElementById("bank-cat-filter");
-      const grid = document.getElementById("domain-cards-grid");
 
       CATEGORIES.forEach((name, idx) => {
-        const count = BANK.filter(q => q[1] === idx).length;
         const opt1 = document.createElement("option");
         opt1.value = String(idx);
-        opt1.textContent = `${name} (${count} soal)`;
+        opt1.textContent = name;
         catSel.appendChild(opt1);
 
         const opt2 = document.createElement("option");
         opt2.value = String(idx);
-        opt2.textContent = `${name} (${count})`;
+        opt2.textContent = name;
         bankCatSel.appendChild(opt2);
-
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition-all group";
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-blue-600">Domain ${idx + 1}</span>
-            <span class="text-xs font-semibold text-slate-500 bg-slate-100 group-hover:bg-blue-100 group-hover:text-blue-700 px-2 py-0.5 rounded-full">${count} soal</span>
-          </div>
-          <div class="font-semibold text-sm text-slate-900 mt-1">${name}</div>
-          <div class="text-xs text-slate-500 mt-1 group-hover:text-blue-600">Klik untuk simulasi 30 soal &rarr;</div>
-        `;
-        card.addEventListener("click", () => {
-          document.getElementById("cfg-count").value = "30";
-          document.getElementById("cfg-category").value = String(idx);
-          document.getElementById("cfg-diff").value = "all";
-          startSimulation();
-        });
-        grid.appendChild(card);
       });
     }
 
